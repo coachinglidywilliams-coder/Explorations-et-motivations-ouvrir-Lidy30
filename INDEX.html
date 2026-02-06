@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exploration &amp; Motivations | Ouvrir son Couple | Lidy Williams Coaching</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4C1;
+            --gold-mid: #E8C963;
+            --red: #E21D1B;
+            --black: #1A1A1A;
+            --white: #FFFFFF;
+            --bg-cream: #FFF9F0;
+            --bg-dark: #0D0D0D;
+            --green: #2E7D32;
+            --orange: #E65100;
+            --blue: #1565C0;
+            --purple: #6A1B9A;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Lato', sans-serif; background: var(--bg-cream); color: var(--black); line-height: 1.7; }
+
+        /* HEADER */
+        .header { background: var(--bg-dark); padding: 15px 20px; display: flex; align-items: center; justify-content: center; position: fixed; top: 0; left: 0; right: 0; z-index: 1000; box-shadow: 0 2px 15px rgba(0,0,0,0.3); }
+        .header img { max-height: 55px; width: auto; }
+
+        /* BANDEAU 18+ */
+        .bandeau-18 { background: #FFD700; color: #000; text-align: center; padding: 8px 15px; font-weight: 700; font-size: clamp(0.75rem, 2vw, 0.9rem); position: fixed; top: 85px; left: 0; right: 0; z-index: 999; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+
+        main { margin-top: 135px; padding: 20px; max-width: 880px; margin-left: auto; margin-right: auto; padding-bottom: 40px; }
+
+        /* TITRE PRINCIPAL */
+        .hero { text-align: center; margin-bottom: 30px; padding: 35px 25px; background: var(--bg-dark); border-radius: 16px; position: relative; overflow: hidden; }
+        .hero::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--red), var(--gold), var(--red)); }
+        .hero h1 { font-family: 'Great Vibes', cursive; color: var(--gold); font-size: clamp(1.8rem, 5vw, 2.8rem); margin-bottom: 8px; }
+        .hero .subtitle { color: #ccc; font-size: clamp(0.85rem, 2.5vw, 1.05rem); max-width: 600px; margin: 0 auto; }
+
+        /* NAV SECTIONS */
+        .nav-sections { display: flex; gap: 8px; margin-bottom: 25px; flex-wrap: wrap; justify-content: center; }
+        .nav-btn { padding: 10px 20px; border: 2px solid var(--gold); border-radius: 25px; background: white; font-size: clamp(0.8rem, 2vw, 0.95rem); font-weight: 600; cursor: pointer; transition: all 0.3s; color: var(--black); }
+        .nav-btn.active { background: var(--gold); color: white; }
+        .nav-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(212,175,55,0.3); }
+
+        /* SECTIONS */
+        .section { display: none; }
+        .section.active { display: block; }
+
+        .card { background: white; border-radius: 14px; padding: 25px; margin-bottom: 20px; box-shadow: 0 2px 15px rgba(0,0,0,0.06); border: 1px solid #f0ebe0; }
+        .card h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.1rem, 3vw, 1.4rem); margin-bottom: 15px; padding-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .card h2 .icon { font-size: 1.5rem; }
+        .card h2.gold { color: var(--gold); border-bottom: 2px solid var(--gold-light); }
+        .card h2.red { color: var(--red); border-bottom: 2px solid #fdd; }
+        .card h2.blue { color: var(--blue); border-bottom: 2px solid #dde8f8; }
+        .card h2.green { color: var(--green); border-bottom: 2px solid #d5ecd5; }
+
+        .card p { color: #555; font-size: 0.95rem; margin-bottom: 12px; }
+
+        /* TABS PARTENAIRES */
+        .partner-tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+        .ptab { flex: 1; padding: 14px 10px; border: 2px solid #ddd; border-radius: 12px; background: white; font-size: clamp(0.85rem, 2.5vw, 1rem); font-weight: 700; cursor: pointer; transition: all 0.3s; text-align: center; }
+        .ptab.p1-active { border-color: var(--red); background: var(--red); color: white; }
+        .ptab.p2-active { border-color: var(--blue); background: var(--blue); color: white; }
+        .ptab:hover { transform: translateY(-2px); }
+        .partner-content { display: none; }
+        .partner-content.active { display: block; }
+
+        /* MOTIVATIONS */
+        .motiv-grid { display: grid; gap: 10px; margin: 15px 0; }
+        .motiv-item { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border: 2px solid #eee; border-radius: 10px; cursor: pointer; transition: all 0.3s; }
+        .motiv-item:hover { border-color: var(--gold); background: #fffdf5; }
+        .motiv-item.selected { border-color: var(--gold); background: linear-gradient(135deg, #fffdf5, #fff8e6); box-shadow: 0 2px 10px rgba(212,175,55,0.15); }
+        .motiv-item.warning { border-color: var(--orange); }
+        .motiv-item.warning.selected { background: linear-gradient(135deg, #fff8f0, #fff3e6); border-color: var(--orange); }
+        .motiv-check { width: 22px; height: 22px; border: 2px solid #ccc; border-radius: 6px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; margin-top: 2px; transition: all 0.3s; font-size: 14px; }
+        .motiv-item.selected .motiv-check { background: var(--gold); border-color: var(--gold); color: white; }
+        .motiv-item.warning.selected .motiv-check { background: var(--orange); border-color: var(--orange); color: white; }
+        .motiv-label { font-weight: 600; font-size: 0.95rem; }
+        .motiv-desc { font-size: 0.85rem; color: #777; margin-top: 3px; }
+        .motiv-tag { display: inline-block; font-size: 0.7rem; padding: 2px 8px; border-radius: 10px; font-weight: 700; margin-top: 5px; }
+        .tag-saine { background: #e8f5e9; color: var(--green); }
+        .tag-attention { background: #fff3e0; color: var(--orange); }
+        .tag-risque { background: #ffebee; color: var(--red); }
+
+        /* TEXTAREA */
+        .text-input { width: 100%; padding: 14px; border: 2px solid #e0d8c8; border-radius: 10px; font-family: 'Lato', sans-serif; font-size: 0.95rem; line-height: 1.6; resize: vertical; min-height: 80px; transition: border-color 0.3s; background: #fffdf8; }
+        .text-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212,175,55,0.15); }
+        .text-input::placeholder { color: #bbb; }
+
+        /* SLIDER */
+        .slider-container { margin: 15px 0; }
+        .slider-label { display: flex; justify-content: space-between; font-size: 0.85rem; color: #888; margin-bottom: 5px; }
+        input[type="range"] { width: 100%; -webkit-appearance: none; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #fdd, var(--gold-light), #d5ecd5); outline: none; }
+        input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--gold); cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+        .slider-value { text-align: center; font-size: 1.3rem; font-weight: 700; color: var(--gold); margin-top: 8px; }
+
+        /* COMPARAISON */
+        .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 15px 0; }
+        .compare-col { padding: 15px; border-radius: 12px; }
+        .compare-col.p1 { background: #fff5f5; border: 2px solid #fdd; }
+        .compare-col.p2 { background: #f0f4ff; border: 2px solid #dde8f8; }
+        .compare-col h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 10px; padding-bottom: 8px; }
+        .compare-col.p1 h4 { color: var(--red); border-bottom: 2px solid #fcc; }
+        .compare-col.p2 h4 { color: var(--blue); border-bottom: 2px solid #cde; }
+        .compare-item { font-size: 0.85rem; padding: 5px 0; color: #555; display: flex; align-items: center; gap: 6px; }
+        .match-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; margin: 5px 0; }
+        .match-high { background: #e8f5e9; color: var(--green); }
+        .match-mid { background: #fff3e0; color: var(--orange); }
+        .match-low { background: #ffebee; color: var(--red); }
+
+        /* SCENARIOS CNV */
+        .scenario-card { background: #f9f7f2; border: 2px solid #e8e0d0; border-radius: 14px; padding: 22px; margin-bottom: 20px; }
+        .scenario-header { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; }
+        .scenario-num { width: 36px; height: 36px; border-radius: 50%; background: var(--gold); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+        .scenario-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--black); }
+        .scenario-context { background: white; padding: 15px; border-radius: 10px; margin-bottom: 15px; border-left: 4px solid var(--gold); }
+        .scenario-context p { font-style: italic; color: #666; font-size: 0.9rem; }
+        .response-options { display: grid; gap: 10px; }
+        .response-opt { padding: 14px 16px; border: 2px solid #ddd; border-radius: 10px; cursor: pointer; transition: all 0.3s; background: white; }
+        .response-opt:hover { border-color: var(--gold); }
+        .response-opt.chosen-good { border-color: var(--green); background: #f1f8f1; }
+        .response-opt.chosen-ok { border-color: var(--orange); background: #fffaf3; }
+        .response-opt.chosen-bad { border-color: var(--red); background: #fff5f5; }
+        .resp-label { font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
+        .resp-feedback { display: none; font-size: 0.85rem; color: #555; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #ddd; }
+        .resp-feedback.show { display: block; }
+
+        /* BILAN */
+        .bilan-box { background: linear-gradient(135deg, #1a1a1a, #2d2d2d); border-radius: 16px; padding: 30px; color: white; margin-top: 20px; }
+        .bilan-box h2 { font-family: 'Great Vibes', cursive; color: var(--gold); font-size: clamp(1.5rem, 4vw, 2.2rem); text-align: center; margin-bottom: 20px; }
+        .bilan-stat { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #444; }
+        .bilan-stat:last-child { border: none; }
+        .bilan-stat .label { color: #aaa; }
+        .bilan-stat .value { font-weight: 700; color: var(--gold); }
+
+        /* BUTTONS */
+        .btn-primary { display: inline-block; padding: 14px 30px; background: linear-gradient(135deg, var(--gold), var(--gold-mid)); color: white; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.3s; text-align: center; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(212,175,55,0.4); }
+        .btn-secondary { display: inline-block; padding: 12px 24px; background: white; color: var(--gold); border: 2px solid var(--gold); border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .btn-secondary:hover { background: var(--gold); color: white; }
+        .btn-center { display: flex; justify-content: center; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+
+        /* PROGRESS BAR */
+        .progress-bar { background: #e0d8c8; border-radius: 20px; height: 10px; margin: 15px 0; overflow: hidden; }
+        .progress-fill { height: 100%; border-radius: 20px; background: linear-gradient(90deg, var(--gold), var(--gold-mid)); transition: width 0.5s ease; }
+
+        /* DISCLAIMERS */
+        .disclaimers-section { margin-top: 40px; }
+        .disclaimer-block { background: white; border-radius: 12px; margin-bottom: 12px; border: 1px solid #e8e0d0; overflow: hidden; }
+        .disclaimer-header { padding: 14px 18px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 0.9rem; color: #555; transition: background 0.3s; }
+        .disclaimer-header:hover { background: #f9f7f2; }
+        .disclaimer-arrow { transition: transform 0.3s; font-size: 1.1rem; }
+        .disclaimer-arrow.open { transform: rotate(180deg); }
+        .disclaimer-body { padding: 0 18px; max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s; }
+        .disclaimer-body.open { padding: 0 18px 18px; max-height: 2000px; }
+        .disclaimer-body p { font-size: 0.85rem; color: #666; margin-bottom: 8px; line-height: 1.6; }
+        .disclaimer-body strong { color: #444; }
+
+        .urgence-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+        .urgence-card { background: #fff5f5; border: 1px solid #fcc; border-radius: 10px; padding: 12px; text-align: center; transition: all 0.3s; }
+        .urgence-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .urgence-card .phone { font-size: 1.1rem; font-weight: 700; color: var(--red); }
+        .urgence-card .name { font-size: 0.8rem; color: #666; margin-top: 4px; }
+
+        /* FOOTER */
+        .footer { background: var(--bg-dark); padding: 30px 20px; text-align: center; margin-top: 40px; }
+        .footer p { color: #fff !important; font-size: 0.8rem !important; margin-bottom: 6px !important; opacity: 0.7 !important; }
+        .footer a { color: var(--gold) !important; text-decoration: none !important; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            main { padding: 15px; margin-top: 130px; }
+            .hero { padding: 25px 18px; }
+            .compare-grid { grid-template-columns: 1fr; }
+            .urgence-cards { grid-template-columns: 1fr; }
+            .partner-tabs { flex-direction: column; }
+        }
+        @media (max-width: 480px) {
+            .header img { max-height: 42px; }
+            .bandeau-18 { top: 72px; padding: 6px 10px; }
+            main { margin-top: 115px; padding: 12px; }
+            .card { padding: 18px; }
+            .nav-sections { gap: 6px; }
+            .nav-btn { padding: 8px 14px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <img src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAFhAsMDASIAAhEBAxEB/8QAHQABAAIBBQEAAAAAAAAAAAAAAAYHCAECAwQFCf/EAF4QAAEDAwEDBgkHBggKCAUFAAEAAgMEBREGBxIhCBMxQVFxFCI2N2GBkbGyMnN0obPB0RUWI0JygjNSYnWSk9LhFyQ0OENTVVaU8BglZYOiwuLxKDVERlRFV2SVw//EABwBAQACAwEBAQAAAAAAAAAAAAAEBQIDBgEIB//EAEMRAAIBAgIFCAgEBAUEAwAAAAABAgMEBRESITFRcQYTMjNBYXKxFCI1gZGhwdEHUrLwFTSS4RYjQlOCF2Ki8UNEwv/aAAwDAQACEQMRAD8AwyREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREARWJpDRdpu1hgrql9UJZM5DHgDge5ev/AIOrD/rK3+tH4KBPEqEJOL2o6215FYnc0Y1oKOUkmte/XuKkRWPqnRNotlgq66nkqTLC0Foc8EdIHHgq4Ui3uIV46UNhTYthFxhVZUbjLNrPU89WtfQIiLeVYREQBERAERexo220931FT0FUZBDIHl24cO4NJ4exYzkoRcnsRut6E7itGjDbJpLi9R46K2v8HVh/1tb/AFg/BDs5sXVLWf1g/BV/8Vt+867/AAFi26P9X9ipUXsayttPaNQT0FKXmKMNwXnJ4tB+9eOrCE1OKktjOSubedtWnRnti2nxWoIik+zm0UN5vM9NXsc+NlOXgB2OO80feV5VqKnBzlsRssbOpe3ELenlpSeSz2EYRXJ+YenP/wAaX+tKfmJpz/8AGl/rSq7+LUNz+B13/T/FN8fi/sU2is24WfQlBWSUdWXRzR43mmbtAI6+whdaSm2ds4uldx6N2Un3ZW9Xqks1CWXAq6nJmdObhO4pJrU/X/sV2isI0+zoNDjLJg9jzn2LfFQ7PKjxGVj4ye1xB+sFe+mLthL4GK5OTbyjcUn/AM/7FdIrOZoTT9dG4266Pd6Q4PI9QXlXHZzcYWudR1MVQB0NI3SfavI39BvJvJ957X5J4pShpxp6cd8Wn5ayDIu7c7VcLa/craWSLsJHA+tdJTE01mjnqlOdOTjNZNdjCIi9MAiIgCL2NIWuK8XyKgme5jHtcct6sDKl1bs0IaTSXHLuoPbwwo9W6pUpKM3ky4scAv7+g69tT0op5bVt27CuUXo3yy3CzT81WwloPyXji13rXnLfGSks0VdWlOjN06iaa2p7QiIvTWEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQF0bNvJCk73e9SNRzZt5IUn73vUjXHXXXT4s+jMC9mUPBHyR4O0DyQuH7A+IKkld20DyPuPzY+IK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oDlgBLZSBkBmTx6OISs4Vcw3Q3x3cAMAcehaQOa1+H53HcHY9/q6fUtZWPL/AJJLiMnrz6UBxLkpt3n2B7zGwnde4DJDTwJx18MrjXJEC1x3vE6snqQCY7xaS4uO7g5PZwH1ALjW+d/OSlwzjgBnpwBgfUFtaN5wAxxPWgORhaIiT0jo7z/yStsZHFrug+hbuddHK18TnMc3oc04IW6WpmqJWvqpppscMveSQPQSgOFzS1xaekHBWi5ahpBBcGgjxTgjpHD/AJ7eK4kByTkl5G8XAcATx4DgPqXGuV7+caOJ3sAEd3AfUuMgjGQRnoQGiLUAlayMLCAenGcdiA2rmw3cY6Rp3M4yDgngOH/PauFdib/IYfnH/CxAM0n+rm/rR/ZW9vOOpXjeLWth4cPlDnB95+pdRd9o/wAQcf8A+N//ALIDoLsW/wDh3fMy/ZuXXXYt/wDDu+Zl+zcgOKX5Q/ZHuC2LfL8ofsj3BbEBzO/yVp4dI7/1kBD4yMD04HQer2/89S3O/wAi9bf/ADrgacHKA79o4TxgjiKqLp/eXnr0bc5vhNO3HjOqIz6CASM/WvOQG6LBkaDjGR0rdUDEg4Y8Vp9oBWwcCCuWRpfu7oLieDf5SA4mjJAK7Qpoj0OqT/3H966pBBwRgrcxrs73RjiEBuqIhHzZa4ua9u8CRg9JH3LiW+Z284AHIaMD3+8lbEAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREBuY9zMgHgeBHUV2I6ljQ4FkrcnIEcu60eogrqogN7n5butaGjt6ytiIgC3tkIaWkBzew9S2IgO06paYdzE+9jHGbh7MLgkeXE4AY0nO6M4HtWxEAWrSQchaIgNXnecTgD0BaIiA5HyuczdIaBwzgdOBge9caIgNWuLXZacFc8NQxnSyRowAeak3c+k5BXXRAc0k5c9zmtOXY8Z53nD1rhPE5KIgC3vkLmNbgAN6MZ7B+C2IgC5xUvFMYN1mC3d3uOcb29j2rgRAFq1xacg4OCFoiA1e7ednAHoC0REBvMhMYjwMD+/8VsREByQzGNzXBrXFpyM5+5caIgC3xyFh4AEdYPQtiIDuMrGNHyJmYOWiObDW9wIJ+tcE03OdDGt7TxJce0k/cuJEAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAf/2Q==" alt="Lidy Williams Coaching">
+</header>
+
+<!-- BANDEAU 18+ -->
+<div class="bandeau-18">⚠️ Contenu réservé aux adultes (18+) — Thèmes intimes et relationnels</div>
+
+<!-- MAIN -->
+<main>
+    <div class="hero">
+        <h1>Exploration &amp; Motivations</h1>
+        <p class="subtitle">Comprenez vos motivations profondes et entraînez-vous aux conversations essentielles pour ouvrir votre couple en conscience.</p>
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="nav-sections">
+        <button class="nav-btn active" onclick="showSection('motivations')">🔍 Motivations</button>
+        <button class="nav-btn" onclick="showSection('conversations')">💬 Conversations</button>
+        <button class="nav-btn" onclick="generateBilan(); showSection('bilan')">📊 Bilan</button>
+    </div>
+
+    <!-- ===== SECTION 1 : MOTIVATIONS ===== -->
+    <div id="sec-motivations" class="section active">
+
+        <div class="card">
+            <h2 class="gold"><span class="icon">🔍</span> Clarifiez vos motivations</h2>
+            <p>Avant d'ouvrir votre couple, il est essentiel de comprendre <strong>pourquoi</strong> vous le souhaitez. Chaque partenaire remplit sa section individuellement, puis vous comparez vos réponses ensemble.</p>
+        </div>
+
+        <!-- TABS PARTENAIRES -->
+        <div class="partner-tabs">
+            <button class="ptab p1-active" id="tabP1" onclick="switchPartner(1)">❤️ Partenaire 1</button>
+            <button class="ptab" id="tabP2" onclick="switchPartner(2)">💙 Partenaire 2</button>
+        </div>
+
+        <!-- PARTENAIRE 1 -->
+        <div id="partner1" class="partner-content active">
+            <div class="card p1">
+                <h2 class="red"><span class="icon">❤️</span> Mes motivations — Partenaire 1</h2>
+                <p>Cochez toutes les motivations qui résonnent avec vous. Soyez honnête, il n'y a pas de mauvaise réponse.</p>
+
+                <h3 style="font-size:0.95rem; color:var(--green); margin:18px 0 10px;">✅ Motivations saines</h3>
+                <div class="motiv-grid">
+                    <div class="motiv-item" onclick="toggleMotiv(this, 'p1')">
+                        <div class="motiv-check"></div>
+                        <div>
+                            <div class="motiv-label">Curiosité et exploration</div>
+                            <div class="motiv-desc">Je veux explorer de nouvelles facettes de ma sexualité et de mes relations.</div>
+                            <span class="motiv-tag tag-saine">Motivation saine</span>
+                        </div>
+                    </div>
+                    <div class="motiv-item" onclick="toggleMotiv(this, 'p1')">
+                        <div class="motiv-check"></div>
+                        <div>
+                            <div class="motiv-label">Croissance personnelle</div>
+                            <div class="motiv-desc">Je veux travailler sur moi-même : jalousie, attachement, communication.</div>
+                            <span class="motiv-tag tag-saine">Motivation saine</span>
+                        </div>
+                    </div>
+                    <div class="motiv-item" onclick="toggleMotiv(this, 'p1')">
+                        <div class="motiv-check"></div>
+                        <div>
+                            <div class="motiv-label">Liberté et autonomie</div>
+                            <div class="motiv-desc">Je crois que l'amour n'implique pas la possession ou l'exclusivité.</div>
+                            <span class="motiv-tag tag-saine">Motivation saine</span>
+                        </div>
+                    </div>
+                    <div class="motiv-item" onclick="toggleMotiv(this, 'p1')">
+                        <div class="motiv-check"></div>
+                        <div>
+                            <div class="motiv-label">Enrichir notre connexion</div>
+                            <div class="motiv-desc">Je crois que de nouvelles expériences peuvent renforcer notre lien.</div>
+                            <span class="motiv-tag tag-saine">Motivation saine</span>
+                        </div>
+                    </div>
+                    <div class="motiv-item" onclick="toggleMotiv(this, 'p1')">
+                        <div class="motiv-check"></div>
+                        <div>
+                            <div class="motiv-label">Philosophie de vie</div>
+                            <div class="motiv-desc">Je remets en question les normes relationnelles traditionnelles consciemment.</div>
+                            <span class="motiv-tag tag-saine">Motivation saine</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="font-size:0.95rem; color:var(--orange); margin:18px 0 10px;">⚠️ Motivations à explorer davantage</h3>
+                <div class="motiv-grid">
+                    <div class="motiv-item warning" onclick="toggleMotiv(this, 'p1')">
+                        <div class="motiv-check"></div>
+                        <div>
+                            <div class="motiv-label">Désir sexuel non comblé</div>
+                            <div class="motiv-desc">Mon/ma partenaire ne comble pas certains de mes besoins sexuels.</div>
+                            <span class="motiv-tag tag-attention">À explorer</span>
+                        </div>
+                    </div>
+                    <div class="motiv-item warning" onclick="toggleMotiv(this, 'p1')">
+                        <div class="motiv-check"></div>
+                        <div>
+                            <div class="motiv-label">Peur de manquer quelque chose</div>
+                            <div class="motiv-desc">J'ai peur de regretter de ne pas avoir vécu certaines expériences.</div>
+                            <span class="motiv-tag tag-attention">À explorer</span>
+                        </div>
+                    </div>
+                    <div class="motiv-item warning" onclick="toggleMotiv(this, 'p1')">
+                        <div class="motiv-check"></div>
+                        <div>
+                            <div class="motiv-label">Ennui dans le couple</div>
+                            <div class="motiv-desc">Notre relation est devenue routinière et j'ai besoin de nouveauté.</div>
+                            <span class="motiv-tag tag-attention">À explorer</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="font-size:0.95rem; color:var(--red); margin:18px 0 10px;">🚩 Signaux d'alarme</h3>
+                <div class="motiv-grid">
+                    <div class="motiv-item warning" onclick="toggleMotiv(this, 'p1')">
+                        <div class="motiv-check"></div>
+                        <div>
+                            <div class="motiv-label">Pour sauver le couple</div>
+                            <div class="motiv-desc">Notre couple va mal et j'espère que l'ouverture va tout arranger.</div>
+                            <span class="motiv-tag tag-risque">Signal d'alarme</span>
+                        </div>
+                    </div>
+                    <div class="motiv-item warning" onclick="toggleMotiv(this, 'p1')">
+                        <div class="motiv-check"></div>
+                        <div>
+                            <div class="motiv-label">Pour faire plaisir à mon/ma partenaire</div>
+                            <div class="motiv-desc">C'est surtout mon/ma partenaire qui le veut, j'accepte pour ne pas le/la perdre.</div>
+                            <span class="motiv-tag tag-risque">Signal d'alarme</span>
+                        </div>
+                    </div>
+                    <div class="motiv-item warning" onclick="toggleMotiv(this, 'p1')">
+                        <div class="motiv-check"></div>
+                        <div>
+                            <div class="motiv-label">J'ai déjà quelqu'un en vue</div>
+                            <div class="motiv-desc">Je veux ouvrir le couple parce que j'ai déjà rencontré quelqu'un.</div>
+                            <span class="motiv-tag tag-risque">Signal d'alarme</span>
+                        </div>
+                    </div>
+                    <div class="motiv-item warning" onclick="toggleMotiv(this, 'p1')">
+                        <div class="motiv-check"></div>
+                        <div>
+                            <div class="motiv-label">Pour me venger d'une infidélité</div>
+                            <div class="motiv-desc">Mon/ma partenaire m'a trompé(e), l'ouverture me semble une solution.</div>
+                            <span class="motiv-tag tag-risque">Signal d'alarme</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top:20px;">
+                    <label style="font-weight:600; display:block; margin-bottom:8px;">💭 En quelques phrases, décrivez votre motivation principale :</label>
+                    <textarea class="text-input" id="p1-motiv-text" placeholder="Exprimez librement ce qui vous motive à explorer l'ouverture de votre couple..." rows="4" oninput="saveData()"></textarea>
+                </div>
+
+                <div style="margin-top:20px;">
+                    <label style="font-weight:600; display:block; margin-bottom:8px;">📊 Sur une échelle de 1 à 10, à quel point êtes-vous certain(e) de vouloir ouvrir votre couple ?</label>
+                    <div class="slider-container">
+                        <div class="slider-label"><span>1 — Pas du tout</span><span>10 — Absolument</span></div>
+                        <input type="range" min="1" max="10" value="5" id="p1-certitude" oninput="updateSlider('p1-certitude', 'p1-cert-val'); saveData()">
+                        <div class="slider-value" id="p1-cert-val">5 / 10</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PARTENAIRE 2 -->
+        <div id="partner2" class="partner-content">
+            <div class="card p2">
+                <h2 class="blue"><span class="icon">💙</span> Mes motivations — Partenaire 2</h2>
+                <p>Cochez toutes les motivations qui résonnent avec vous. Soyez honnête, il n'y a pas de mauvaise réponse.</p>
+
+                <h3 style="font-size:0.95rem; color:var(--green); margin:18px 0 10px;">✅ Motivations saines</h3>
+                <div class="motiv-grid">
+                    <div class="motiv-item" onclick="toggleMotiv(this, 'p2')">
+                        <div class="motiv-check"></div>
+                        <div>
+                            <div class="motiv-label">Curiosité et exploration</div>
+                            <div class="motiv-desc">Je veux explorer de nouvelles facettes de ma sexualité et de mes relations.</div>
+                            <span class="motiv-tag tag-saine">Motivation saine</span>
+                        </div>
+                    </div>
+                    <div class="motiv-item" onclick="toggleMotiv(this, 'p2')">
+                        <div class="motiv-check"></div>
+                        <div>
+                            <div class="motiv-label">Croissance personnelle</div>
+                            <div class="motiv-desc">Je veux travailler sur moi-même : jalousie, attachement, communication.</div>
+                            <span class="motiv-tag tag-saine">Motivation saine</span>
+                        </div>
+                    </div>
+                    <div class="motiv-item" onclick="toggleMotiv(this, 'p2')">
+                        <div class="motiv-check"></div>
+                        <div>
+                            <div class="motiv-label">Liberté et autonomie</div>
+                            <div class="motiv-desc">Je crois que l'amour n'implique pas la possession ou l'exclusivité.</div>
+                            <span class="motiv-tag tag-saine">Motivation saine</span>
+                        </div>
+                    </div>
+                    <div class="motiv-item" onclick="toggleMotiv(this, 'p2')">
+                        <div class="motiv-check"></div>
+                        <div>
+                            <div class="motiv-label">Enrichir notre connexion</div>
+                            <div class="motiv-desc">Je crois que de nouvelles expériences peuvent renforcer notre lien.</div>
+                            <span class="motiv-tag tag-saine">Motivation saine</span>
+                        </div>
+                    </div>
+                    <div class="motiv-item" onclick="toggleMotiv(this, 'p2')">
+                        <div class="motiv-check"></div>
+                        <div>
+                            <div class="motiv-label">Philosophie de vie</div>
+                            <div class="motiv-desc">Je remets en question les normes relationnelles traditionnelles consciemment.</div>
+                            <span class="motiv-tag tag-saine">Motivation saine</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="font-size:0.95rem; color:var(--orange); margin:18px 0 10px;">⚠️ Motivations à explorer davantage</h3>
+                <div class="motiv-grid">
+                    <div class="motiv-item warning" onclick="toggleMotiv(this, 'p2')">
+                        <div class="motiv-check"></div>
+                        <div>
+                            <div class="motiv-label">Désir sexuel non comblé</div>
+                            <div class="motiv-desc">Mon/ma partenaire ne comble pas certains de mes besoins sexuels.</div>
+                            <span class="motiv-tag tag-attention">À explorer</span>
+                        </div>
+                    </div>
+                    <div class="motiv-item warning" onclick="toggleMotiv(this, 'p2')">
+                        <div class="motiv-check"></div>
+                        <div>
+                            <div class="motiv-label">Peur de manquer quelque chose</div>
+                            <div class="motiv-desc">J'ai peur de regretter de ne pas avoir vécu certaines expériences.</div>
+                            <span class="motiv-tag tag-attention">À explorer</span>
+                        </div>
+                    </div>
+                    <div class="motiv-item warning" onclick="toggleMotiv(this, 'p2')">
+                        <div class="motiv-check"></div>
+                        <div>
+                            <div class="motiv-label">Ennui dans le couple</div>
+                            <div class="motiv-desc">Notre relation est devenue routinière et j'ai besoin de nouveauté.</div>
+                            <span class="motiv-tag tag-attention">À explorer</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="font-size:0.95rem; color:var(--red); margin:18px 0 10px;">🚩 Signaux d'alarme</h3>
+                <div class="motiv-grid">
+                    <div class="motiv-item warning" onclick="toggleMotiv(this, 'p2')">
+                        <div class="motiv-check"></div>
+                        <div>
+                            <div class="motiv-label">Pour sauver le couple</div>
+                            <div class="motiv-desc">Notre couple va mal et j'espère que l'ouverture va tout arranger.</div>
+                            <span class="motiv-tag tag-risque">Signal d'alarme</span>
+                        </div>
+                    </div>
+                    <div class="motiv-item warning" onclick="toggleMotiv(this, 'p2')">
+                        <div class="motiv-check"></div>
+                        <div>
+                            <div class="motiv-label">Pour faire plaisir à mon/ma partenaire</div>
+                            <div class="motiv-desc">C'est surtout mon/ma partenaire qui le veut, j'accepte pour ne pas le/la perdre.</div>
+                            <span class="motiv-tag tag-risque">Signal d'alarme</span>
+                        </div>
+                    </div>
+                    <div class="motiv-item warning" onclick="toggleMotiv(this, 'p2')">
+                        <div class="motiv-check"></div>
+                        <div>
+                            <div class="motiv-label">J'ai déjà quelqu'un en vue</div>
+                            <div class="motiv-desc">Je veux ouvrir le couple parce que j'ai déjà rencontré quelqu'un.</div>
+                            <span class="motiv-tag tag-risque">Signal d'alarme</span>
+                        </div>
+                    </div>
+                    <div class="motiv-item warning" onclick="toggleMotiv(this, 'p2')">
+                        <div class="motiv-check"></div>
+                        <div>
+                            <div class="motiv-label">Pour me venger d'une infidélité</div>
+                            <div class="motiv-desc">Mon/ma partenaire m'a trompé(e), l'ouverture me semble une solution.</div>
+                            <span class="motiv-tag tag-risque">Signal d'alarme</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top:20px;">
+                    <label style="font-weight:600; display:block; margin-bottom:8px;">💭 En quelques phrases, décrivez votre motivation principale :</label>
+                    <textarea class="text-input" id="p2-motiv-text" placeholder="Exprimez librement ce qui vous motive à explorer l'ouverture de votre couple..." rows="4" oninput="saveData()"></textarea>
+                </div>
+
+                <div style="margin-top:20px;">
+                    <label style="font-weight:600; display:block; margin-bottom:8px;">📊 Sur une échelle de 1 à 10, à quel point êtes-vous certain(e) de vouloir ouvrir votre couple ?</label>
+                    <div class="slider-container">
+                        <div class="slider-label"><span>1 — Pas du tout</span><span>10 — Absolument</span></div>
+                        <input type="range" min="1" max="10" value="5" id="p2-certitude" oninput="updateSlider('p2-certitude', 'p2-cert-val'); saveData()">
+                        <div class="slider-value" id="p2-cert-val">5 / 10</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-center">
+            <button class="btn-primary" onclick="showSection('conversations')">Continuer vers les conversations 💬</button>
+        </div>
+    </div>
+
+    <!-- ===== SECTION 2 : CONVERSATIONS DIFFICILES ===== -->
+    <div id="sec-conversations" class="section">
+
+        <div class="card">
+            <h2 class="blue"><span class="icon">💬</span> Simulateur de conversations difficiles</h2>
+            <p>Entraînez-vous à aborder les sujets sensibles liés à l'ouverture du couple. Pour chaque scénario, choisissez la réponse qui vous semble la plus adaptée. Vous recevrez un feedback basé sur la Communication Non Violente (CNV).</p>
+        </div>
+
+        <div class="progress-bar"><div class="progress-fill" id="scenario-progress" style="width: 0%"></div></div>
+        <p style="text-align:center; font-size:0.85rem; color:#888; margin-bottom:20px;" id="scenario-counter">Scénario 0 / 6 complété(s)</p>
+
+        <!-- SCENARIO 1 -->
+        <div class="scenario-card" id="scenario-1">
+            <div class="scenario-header">
+                <div class="scenario-num">1</div>
+                <div class="scenario-title">Aborder le sujet pour la première fois</div>
+            </div>
+            <div class="scenario-context">
+                <p>Vous souhaitez parler d'ouverture du couple à votre partenaire pour la première fois. Vous êtes nerveux/nerveuse. Comment abordez-vous le sujet ?</p>
+            </div>
+            <div class="response-options">
+                <div class="response-opt" onclick="chooseResponse(1, this, 'good')">
+                    <div class="resp-label">💚 « J'aimerais te parler de quelque chose d'important pour moi. Est-ce un bon moment ? J'ai lu des choses sur les différents modèles de couple et ça m'a fait réfléchir à nous. »</div>
+                    <div class="resp-feedback">✅ <strong>Excellent choix CNV !</strong> Vous demandez le consentement de votre partenaire (bon moment), vous parlez au "Je", et vous présentez le sujet comme une réflexion plutôt qu'une demande. Cela crée un espace sécuritaire pour la discussion.</div>
+                </div>
+                <div class="response-opt" onclick="chooseResponse(1, this, 'ok')">
+                    <div class="resp-label">🟡 « Tu sais, je pense qu'on devrait ouvrir notre couple. Beaucoup de gens le font et ça fonctionne bien. »</div>
+                    <div class="resp-feedback">⚠️ <strong>Attention.</strong> Bien que directe, cette approche présente l'ouverture comme une décision déjà prise ("on devrait"), ce qui peut braquer votre partenaire. Utiliser "beaucoup de gens" comme justification peut sembler minimiser ses émotions à lui/elle.</div>
+                </div>
+                <div class="response-opt" onclick="chooseResponse(1, this, 'bad')">
+                    <div class="resp-label">🔴 « Je m'ennuie sexuellement dans notre couple. Il faut qu'on en parle, on n'a pas le choix. »</div>
+                    <div class="resp-feedback">🚩 <strong>Approche risquée.</strong> Commencer par une critique ("je m'ennuie") et imposer la discussion ("pas le choix") met votre partenaire en position défensive. En CNV, on exprime un besoin sans blâmer : "Je ressens un besoin d'exploration et j'aimerais en discuter avec toi."</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCENARIO 2 -->
+        <div class="scenario-card" id="scenario-2">
+            <div class="scenario-header">
+                <div class="scenario-num">2</div>
+                <div class="scenario-title">Votre partenaire réagit avec colère</div>
+            </div>
+            <div class="scenario-context">
+                <p>Après avoir abordé le sujet, votre partenaire s'énerve : « Tu veux coucher avec d'autres personnes ? Je ne te suffis pas ? ». Comment répondez-vous ?</p>
+            </div>
+            <div class="response-options">
+                <div class="response-opt" onclick="chooseResponse(2, this, 'good')">
+                    <div class="resp-label">💚 « Je comprends que ça puisse être bouleversant. Ce n'est pas du tout une question de ne pas te suffire. J'ai besoin que tu saches que tu es ma priorité. Est-ce que tu veux me dire ce que tu ressens ? »</div>
+                    <div class="resp-feedback">✅ <strong>Parfait en CNV !</strong> Vous validez l'émotion de votre partenaire, vous le/la rassurez, et vous ouvrez un espace pour qu'il/elle s'exprime. Vous ne répondez pas à l'attaque, vous accueillez la peur derrière la colère.</div>
+                </div>
+                <div class="response-opt" onclick="chooseResponse(2, this, 'ok')">
+                    <div class="resp-label">🟡 « Calme-toi, tu réagis de façon excessive. Je n'ai encore rien fait, je veux juste en discuter. »</div>
+                    <div class="resp-feedback">⚠️ <strong>À améliorer.</strong> "Calme-toi" et "excessive" sont des mots qui invalident les émotions de votre partenaire. Même si votre intention est de rassurer, ces formulations vont amplifier la réaction défensive.</div>
+                </div>
+                <div class="response-opt" onclick="chooseResponse(2, this, 'bad')">
+                    <div class="resp-label">🔴 « Tu vois, c'est exactement pour ça que j'hésitais à t'en parler. Tu surréagis toujours. »</div>
+                    <div class="resp-feedback">🚩 <strong>Communication toxique.</strong> Vous blâmez votre partenaire pour sa réaction et généralisez ("toujours"). Cela crée un cycle de méfiance. La CNV invite à observer sans juger et à exprimer ce dont on a besoin.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCENARIO 3 -->
+        <div class="scenario-card" id="scenario-3">
+            <div class="scenario-header">
+                <div class="scenario-num">3</div>
+                <div class="scenario-title">Gérer la jalousie après une première sortie</div>
+            </div>
+            <div class="scenario-context">
+                <p>Votre partenaire est sorti(e) avec quelqu'un d'autre pour la première fois. Vous êtes submergé(e) par la jalousie. Comment réagissez-vous ?</p>
+            </div>
+            <div class="response-options">
+                <div class="response-opt" onclick="chooseResponse(3, this, 'good')">
+                    <div class="resp-label">💚 « J'ai besoin de te parler. Je ressens beaucoup de jalousie en ce moment et j'ai besoin d'être rassuré(e). Est-ce qu'on peut se poser ensemble ? »</div>
+                    <div class="resp-feedback">✅ <strong>CNV exemplaire !</strong> Vous nommez votre émotion (jalousie), identifiez votre besoin (réassurance), et faites une demande concrète (se poser ensemble). Vous êtes vulnérable sans accuser.</div>
+                </div>
+                <div class="response-opt" onclick="chooseResponse(3, this, 'ok')">
+                    <div class="resp-label">🟡 « Alors, c'était comment ? Tu as couché avec cette personne ? Raconte-moi tout. »</div>
+                    <div class="resp-feedback">⚠️ <strong>Piège fréquent.</strong> Vouloir tous les détails peut sembler un besoin de contrôle déguisé. Avant de poser ces questions, demandez-vous : "Est-ce que connaître les détails va m'apaiser ou amplifier ma jalousie ?" Souvent, c'est la seconde option.</div>
+                </div>
+                <div class="response-opt" onclick="chooseResponse(3, this, 'bad')">
+                    <div class="resp-label">🔴 Envoyer des messages passifs-agressifs : « Amuse-toi bien 😊 », puis ignorer ses appels en rentrant.</div>
+                    <div class="resp-feedback">🚩 <strong>Communication indirecte toxique.</strong> L'agressivité passive détruit la confiance. Si vous ressentez de la jalousie, nommez-la directement. Le silence punitif n'est jamais une stratégie saine dans un couple ouvert.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCENARIO 4 -->
+        <div class="scenario-card" id="scenario-4">
+            <div class="scenario-header">
+                <div class="scenario-num">4</div>
+                <div class="scenario-title">Quand les règles sont transgressées</div>
+            </div>
+            <div class="scenario-context">
+                <p>Vous aviez convenu que les rencontres ne se feraient pas chez vous. Votre partenaire a ramené quelqu'un à la maison pendant votre absence. Comment abordez-vous la situation ?</p>
+            </div>
+            <div class="response-options">
+                <div class="response-opt" onclick="chooseResponse(4, this, 'good')">
+                    <div class="resp-label">💚 « Quand j'ai appris que tu avais invité quelqu'un chez nous, j'ai ressenti de la trahison parce que nous avions un accord. J'ai besoin de comprendre ce qui s'est passé et de réviser nos règles ensemble. »</div>
+                    <div class="resp-feedback">✅ <strong>CNV parfaite !</strong> Observation (fait précis), Sentiment (trahison), Besoin (comprendre + réviser), Demande (ensemble). Vous nommez la transgression sans insulter, et proposez une solution constructive.</div>
+                </div>
+                <div class="response-opt" onclick="chooseResponse(4, this, 'ok')">
+                    <div class="resp-label">🟡 « Pourquoi tu as fait ça ? On avait un accord ! Tu me manques de respect. »</div>
+                    <div class="resp-feedback">⚠️ <strong>Compréhensible mais améliorable.</strong> Les questions "pourquoi" mettent l'autre en position de se justifier. "Tu me manques de respect" est un jugement. Essayez : "Je me sens blessé(e) parce que notre accord comptait beaucoup pour moi."</div>
+                </div>
+                <div class="response-opt" onclick="chooseResponse(4, this, 'bad')">
+                    <div class="resp-label">🔴 « C'est fini l'ouverture ! Tu as prouvé que tu n'es pas capable de respecter les règles. Je ne peux plus te faire confiance. »</div>
+                    <div class="resp-feedback">🚩 <strong>Réaction impulsive.</strong> Prendre une décision définitive sous le coup de l'émotion est rarement constructif. Prenez d'abord le temps de vous calmer, puis abordez la discussion. La transgression mérite une conversation, pas un ultimatum immédiat.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCENARIO 5 -->
+        <div class="scenario-card" id="scenario-5">
+            <div class="scenario-header">
+                <div class="scenario-num">5</div>
+                <div class="scenario-title">L'un veut refermer, l'autre non</div>
+            </div>
+            <div class="scenario-context">
+                <p>Après quelques mois d'ouverture, vous réalisez que ce modèle ne vous convient plus. Mais votre partenaire a développé des sentiments pour une autre personne et ne veut pas refermer. Comment gérez-vous cette situation ?</p>
+            </div>
+            <div class="response-options">
+                <div class="response-opt" onclick="chooseResponse(5, this, 'good')">
+                    <div class="resp-label">💚 « J'ai réfléchi et je réalise que l'ouverture ne me convient plus. Je ressens de l'insécurité et j'ai besoin qu'on réévalue notre accord ensemble. J'aimerais qu'on explore des compromis. »</div>
+                    <div class="resp-feedback">✅ <strong>Mature et CNV !</strong> Vous exprimez votre changement de position clairement, vous nommez votre émotion et votre besoin, et vous proposez un dialogue. Reconnaître qu'on a changé d'avis est un signe de force, pas de faiblesse.</div>
+                </div>
+                <div class="response-opt" onclick="chooseResponse(5, this, 'ok')">
+                    <div class="resp-label">🟡 « Tu dois choisir : c'est moi ou cette personne. Point final. »</div>
+                    <div class="resp-feedback">⚠️ <strong>Ultimatum risqué.</strong> Les ultimatums mettent l'autre dans une position impossible et peuvent générer du ressentiment, même s'il/elle choisit de rester. Mieux : exprimer vos limites clairement tout en laissant un espace de dialogue.</div>
+                </div>
+                <div class="response-opt" onclick="chooseResponse(5, this, 'bad')">
+                    <div class="resp-label">🔴 Ne rien dire et espérer que ça passe, tout en accumulant du ressentiment intérieurement.</div>
+                    <div class="resp-feedback">🚩 <strong>Danger !</strong> Le silence face à un malaise grandissant est la recette parfaite pour une explosion future. Vos besoins sont légitimes. Les exprimer rapidement permet de trouver des solutions avant que la situation ne devienne irréparable.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCENARIO 6 -->
+        <div class="scenario-card" id="scenario-6">
+            <div class="scenario-header">
+                <div class="scenario-num">6</div>
+                <div class="scenario-title">Faire face au regard des autres</div>
+            </div>
+            <div class="scenario-context">
+                <p>Un ami proche vous demande pourquoi vous êtes en couple ouvert et fait un commentaire désobligeant : « Vous n'avez juste pas le courage de vous quitter ». Comment réagissez-vous en couple ?</p>
+            </div>
+            <div class="response-options">
+                <div class="response-opt" onclick="chooseResponse(6, this, 'good')">
+                    <div class="resp-label">💚 « Je comprends que ça puisse sembler surprenant. En réalité, ça demande beaucoup de courage, de communication et de confiance. C'est un choix conscient que nous avons fait ensemble. »</div>
+                    <div class="resp-feedback">✅ <strong>Réponse assertive et éduquée !</strong> Vous accueillez le point de vue sans vous justifier excessivement, vous recadrez positivement, et vous affirmez votre choix avec sérénité. C'est la meilleure façon de gérer le jugement extérieur.</div>
+                </div>
+                <div class="response-opt" onclick="chooseResponse(6, this, 'ok')">
+                    <div class="resp-label">🟡 « Ça ne te regarde pas vraiment. Chacun gère son couple comme il veut. »</div>
+                    <div class="resp-feedback">⚠️ <strong>Défensif mais compréhensible.</strong> Poser des limites est sain, mais le ton fermé peut créer de la distance avec un ami qui exprime peut-être de l'inquiétude maladroitement. Vous pouvez poser une limite avec plus de douceur.</div>
+                </div>
+                <div class="response-opt" onclick="chooseResponse(6, this, 'bad')">
+                    <div class="resp-label">🔴 Se sentir honteux/honteuse et remettre en question votre choix de couple à cause de ce commentaire.</div>
+                    <div class="resp-feedback">🚩 <strong>Attention à l'influence extérieure.</strong> Remettre en question votre couple à cause du regard des autres est un signe que vos fondations ne sont peut-être pas assez solides. Utilisez ces moments pour vous recentrer sur VOTRE vérité de couple, pas celle des autres.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-center">
+            <button class="btn-secondary" onclick="showSection('motivations')">← Retour motivations</button>
+            <button class="btn-primary" onclick="generateBilan(); showSection('bilan')">Voir mon bilan 📊</button>
+        </div>
+    </div>
+
+    <!-- ===== SECTION 3 : BILAN ===== -->
+    <div id="sec-bilan" class="section">
+        <div class="bilan-box" id="bilan-content">
+            <h2>Votre Bilan</h2>
+            <p style="text-align:center; color:#aaa; margin-bottom:25px;">Complétez les sections Motivations et Conversations pour voir votre bilan détaillé.</p>
+        </div>
+
+        <div class="card" style="margin-top:25px;">
+            <h2 class="gold"><span class="icon">🔄</span> Comparaison des motivations</h2>
+            <p>Voici les motivations sélectionnées par chaque partenaire côte à côte :</p>
+            <div class="compare-grid" id="compare-motivations">
+                <div class="compare-col p1"><h4>❤️ Partenaire 1</h4><p style="color:#aaa; font-size:0.85rem;">Complétez la section Partenaire 1</p></div>
+                <div class="compare-col p2"><h4>💙 Partenaire 2</h4><p style="color:#aaa; font-size:0.85rem;">Complétez la section Partenaire 2</p></div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top:20px;">
+            <h2 class="green"><span class="icon">💡</span> Recommandations personnalisées</h2>
+            <div id="recommendations">
+                <p style="color:#aaa;">Complétez les sections précédentes pour recevoir des recommandations personnalisées.</p>
+            </div>
+        </div>
+
+        <div class="btn-center">
+            <button class="btn-secondary" onclick="showSection('conversations')">← Retour conversations</button>
+            <button class="btn-primary" onclick="exportPDF()">📄 Exporter en PDF</button>
+            <button class="btn-secondary" onclick="resetAll()">🔄 Recommencer</button>
+        </div>
+    </div>
+
+    <!-- ===== DISCLAIMERS ===== -->
+    <div class="disclaimers-section">
+
+        <!-- DISCLAIMER CADRE - OUVERT PAR DÉFAUT -->
+        <div class="disclaimer-block">
+            <div class="disclaimer-header" onclick="toggleDisclaimer('disc-cadre')">
+                <span>📋 Cadre &amp; Avertissement</span>
+                <span class="disclaimer-arrow open" id="arrow-disc-cadre">▼</span>
+            </div>
+            <div class="disclaimer-body open" id="disc-cadre">
+                <p><strong>⚠️ Contenu réservé aux adultes de 18 ans et plus.</strong></p>
+                <p><strong>Je ne suis ni thérapeute, ni psychologue, ni professionnelle de la santé mentale.</strong> Ces outils sont conçus pour vous accompagner dans votre développement personnel et relationnel, mais <strong>ne remplacent en aucun cas un suivi thérapeutique professionnel.</strong></p>
+                <p>Si vous ou votre partenaire souffrez de troubles psychologiques, de dépression, d'anxiété sévère ou de tout autre problème de santé mentale, consultez un professionnel qualifié (psychologue, psychiatre, thérapeute).</p>
+                <p><strong>Ces outils ne sont PAS conçus pour des situations de violence conjugale.</strong> Si vous êtes victime de violence physique, psychologique, économique ou sexuelle, ces techniques peuvent être inadaptées voire dangereuses.</p>
+            </div>
+        </div>
+
+        <!-- URGENCES QC -->
+        <div class="disclaimer-block">
+            <div class="disclaimer-header" onclick="toggleDisclaimer('disc-urgences')">
+                <span>🆘 Ressources d'urgence (Québec)</span>
+                <span class="disclaimer-arrow" id="arrow-disc-urgences">▼</span>
+            </div>
+            <div class="disclaimer-body" id="disc-urgences">
+                <div class="urgence-cards">
+                    <div class="urgence-card"><div class="phone">📞 1-800-363-9010</div><div class="name">SOS Violence conjugale (24/7)</div></div>
+                    <div class="urgence-card"><div class="phone">📞 514-935-1101</div><div class="name">Tel-Aide</div></div>
+                    <div class="urgence-card"><div class="phone">📞 811</div><div class="name">Info-Santé</div></div>
+                    <div class="urgence-card"><div class="phone">📞 911</div><div class="name">Urgence</div></div>
+                </div>
+                <p style="margin-top:12px;"><strong>Votre sécurité est prioritaire.</strong> N'hésitez pas à demander de l'aide.</p>
+            </div>
+        </div>
+
+        <!-- LOI 25 -->
+        <div class="disclaimer-block">
+            <div class="disclaimer-header" onclick="toggleDisclaimer('disc-loi25')">
+                <span>🔒 Confidentialité &amp; Loi 25</span>
+                <span class="disclaimer-arrow" id="arrow-disc-loi25">▼</span>
+            </div>
+            <div class="disclaimer-body" id="disc-loi25">
+                <p>Conformément à la <strong>Loi 25 sur la protection des renseignements personnels au Québec</strong>, vos données restent sur votre appareil.</p>
+                <p><strong>Durée de conservation :</strong> Vos réponses sont stockées dans le localStorage de votre navigateur jusqu'à ce que vous les supprimiez manuellement ou que vous effaciez les données de votre navigateur.</p>
+                <p><strong>⚠️ Attention :</strong> Effacer les données de votre navigateur (cache, cookies, historique) supprimera également vos réponses sauvegardées dans cet outil.</p>
+                <p>Aucune donnée n'est transmise à un serveur. Vous avez le contrôle total sur vos informations.</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p style="color: #fff !important;">Facebook™ et Instagram™ sont des marques de Meta Platforms, Inc. YouTube™ est une marque de Google LLC. TikTok™ est une marque de ByteDance Ltd.</p>
+    <p style="color: #fff !important;">Ce site n'est pas affilié à Meta, Google ou ByteDance. Les résultats peuvent varier.</p>
+    <p style="color: #fff !important;">© 2026 Lidy Williams Coaching — <a href="https://www.lidywilliams-coaching.com" style="color: #D4AF37 !important;">www.lidywilliams-coaching.com</a></p>
+    <p style="color: #fff !important; font-size: 0.75rem !important;">Date effective : Février 2026</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+    // ===== NAVIGATION =====
+    function showSection(name) {
+        document.querySelectorAll(".section").forEach(function(s) { s.classList.remove("active"); });
+        document.querySelectorAll(".nav-btn").forEach(function(b) { b.classList.remove("active"); });
+        document.getElementById("sec-" + name).classList.add("active");
+        var btns = document.querySelectorAll(".nav-btn");
+        var map = { "motivations": 0, "conversations": 1, "bilan": 2 };
+        if (map[name] !== undefined) btns[map[name]].classList.add("active");
+        window.scrollTo({ top: 200, behavior: "smooth" });
+    }
+
+    // ===== PARTNER TABS =====
+    function switchPartner(num) {
+        document.getElementById("partner1").classList.remove("active");
+        document.getElementById("partner2").classList.remove("active");
+        document.getElementById("tabP1").className = "ptab";
+        document.getElementById("tabP2").className = "ptab";
+        if (num === 1) {
+            document.getElementById("partner1").classList.add("active");
+            document.getElementById("tabP1").className = "ptab p1-active";
+        } else {
+            document.getElementById("partner2").classList.add("active");
+            document.getElementById("tabP2").className = "ptab p2-active";
+        }
+    }
+
+    // ===== TOGGLE MOTIVATION =====
+    function toggleMotiv(el, partner) {
+        el.classList.toggle("selected");
+        var check = el.querySelector(".motiv-check");
+        check.innerHTML = el.classList.contains("selected") ? "✓" : "";
+        saveData();
+    }
+
+    // ===== SLIDER =====
+    function updateSlider(inputId, displayId) {
+        var val = document.getElementById(inputId).value;
+        document.getElementById(displayId).textContent = val + " / 10";
+    }
+
+    // ===== SCENARIOS =====
+    var scenariosCompleted = {};
+
+    function chooseResponse(scenarioId, el, quality) {
+        var card = document.getElementById("scenario-" + scenarioId);
+        var opts = card.querySelectorAll(".response-opt");
+        opts.forEach(function(o) {
+            o.className = "response-opt";
+            o.querySelector(".resp-feedback").classList.remove("show");
+        });
+
+        if (quality === "good") el.classList.add("chosen-good");
+        else if (quality === "ok") el.classList.add("chosen-ok");
+        else el.classList.add("chosen-bad");
+
+        el.querySelector(".resp-feedback").classList.add("show");
+        scenariosCompleted[scenarioId] = quality;
+
+        var count = Object.keys(scenariosCompleted).length;
+        document.getElementById("scenario-progress").style.width = (count / 6 * 100) + "%";
+        document.getElementById("scenario-counter").textContent = "Scénario " + count + " / 6 complété(s)";
+        saveData();
+    }
+
+    // ===== GENERATE BILAN =====
+    function generateBilan() {
+        var p1motivs = getSelectedMotivations("partner1");
+        var p2motivs = getSelectedMotivations("partner2");
+        var p1cert = document.getElementById("p1-certitude").value;
+        var p2cert = document.getElementById("p2-certitude").value;
+
+        var goodCount = 0;
+        var totalScenarios = Object.keys(scenariosCompleted).length;
+        for (var key in scenariosCompleted) {
+            if (scenariosCompleted[key] === "good") goodCount++;
+        }
+
+        // Bilan box
+        var bilanHTML = "<h2>Votre Bilan</h2>";
+
+        bilanHTML += "<div class='bilan-stat'><span class='label'>❤️ Motivations P1</span><span class='value'>" + p1motivs.length + " sélectionnée(s)</span></div>";
+        bilanHTML += "<div class='bilan-stat'><span class='label'>💙 Motivations P2</span><span class='value'>" + p2motivs.length + " sélectionnée(s)</span></div>";
+        var p1sainesCount = p1motivs.filter(function(m) { return m.tag === "saine"; }).length;
+        var p2sainesCount = p2motivs.filter(function(m) { return m.tag === "saine"; }).length;
+        var p1risqueCount = p1motivs.filter(function(m) { return m.tag === "risque"; }).length;
+        var p2risqueCount = p2motivs.filter(function(m) { return m.tag === "risque"; }).length;
+        bilanHTML += "<div class='bilan-stat'><span class='label'>❤️ Détail P1</span><span class='value'>" + p1sainesCount + " saine(s), " + (p1motivs.length - p1sainesCount - p1risqueCount) + " à explorer, " + p1risqueCount + " alarme(s)</span></div>";
+        bilanHTML += "<div class='bilan-stat'><span class='label'>💙 Détail P2</span><span class='value'>" + p2sainesCount + " saine(s), " + (p2motivs.length - p2sainesCount - p2risqueCount) + " à explorer, " + p2risqueCount + " alarme(s)</span></div>";
+        bilanHTML += "<div class='bilan-stat'><span class='label'>❤️ Certitude P1</span><span class='value'>" + p1cert + " / 10</span></div>";
+        bilanHTML += "<div class='bilan-stat'><span class='label'>💙 Certitude P2</span><span class='value'>" + p2cert + " / 10</span></div>";
+        bilanHTML += "<div class='bilan-stat'><span class='label'>💬 Scénarios complétés</span><span class='value'>" + totalScenarios + " / 6</span></div>";
+        bilanHTML += "<div class='bilan-stat'><span class='label'>✅ Bonnes réponses CNV</span><span class='value'>" + goodCount + " / " + totalScenarios + "</span></div>";
+
+        // Alignement (seulement les motivations saines)
+        var p1saines = p1motivs.filter(function(m) { return m.tag === "saine"; });
+        var p2saines = p2motivs.filter(function(m) { return m.tag === "saine"; });
+        var p1saineNames = p1saines.map(function(m) { return m.label; });
+        var p2saineNames = p2saines.map(function(m) { return m.label; });
+        var commonSaines = p1saineNames.filter(function(n) { return p2saineNames.indexOf(n) !== -1; });
+
+        // Liste complète pour la comparaison visuelle (toutes motivations)
+        var p1names = p1motivs.map(function(m) { return m.label; });
+        var p2names = p2motivs.map(function(m) { return m.label; });
+        var common = p1names.filter(function(n) { return p2names.indexOf(n) !== -1; });
+
+        var matchPct = 0;
+        if (p1saineNames.length + p2saineNames.length > 0) {
+            matchPct = Math.round(commonSaines.length * 2 / (p1saineNames.length + p2saineNames.length) * 100);
+        }
+
+        var matchClass = matchPct >= 60 ? "match-high" : matchPct >= 30 ? "match-mid" : "match-low";
+        var matchEmoji = matchPct >= 60 ? "🟢" : matchPct >= 30 ? "🟡" : "🔴";
+        bilanHTML += "<div style='text-align:center; margin-top:20px;'><span class='match-badge " + matchClass + "'>" + matchEmoji + " Alignement des motivations saines : " + matchPct + "%</span></div>";
+
+        // Avertissement si aucune motivation saine sélectionnée
+        if (p1saines.length === 0 && p2saines.length === 0 && (p1motivs.length > 0 || p2motivs.length > 0)) {
+            bilanHTML += "<div style='text-align:center; margin-top:10px;'><span class='match-badge match-low'>🔴 Aucune motivation saine sélectionnée — Alignement non calculable</span></div>";
+        }
+
+        document.getElementById("bilan-content").innerHTML = bilanHTML;
+
+        // Compare grid
+        var compHTML = "<div class='compare-col p1'><h4>❤️ Partenaire 1</h4>";
+        p1motivs.forEach(function(m) {
+            var icon = common.indexOf(m.label) !== -1 ? "🤝" : "❤️";
+            compHTML += "<div class='compare-item'>" + icon + " " + m.label + "</div>";
+        });
+        if (p1motivs.length === 0) compHTML += "<p style='color:#aaa; font-size:0.85rem;'>Aucune motivation sélectionnée</p>";
+        compHTML += "</div>";
+
+        compHTML += "<div class='compare-col p2'><h4>💙 Partenaire 2</h4>";
+        p2motivs.forEach(function(m) {
+            var icon = common.indexOf(m.label) !== -1 ? "🤝" : "💙";
+            compHTML += "<div class='compare-item'>" + icon + " " + m.label + "</div>";
+        });
+        if (p2motivs.length === 0) compHTML += "<p style='color:#aaa; font-size:0.85rem;'>Aucune motivation sélectionnée</p>";
+        compHTML += "</div>";
+
+        document.getElementById("compare-motivations").innerHTML = compHTML;
+
+        // Recommendations
+        var recoHTML = "";
+        var p1warnings = p1motivs.filter(function(m) { return m.type === "warning"; });
+        var p2warnings = p2motivs.filter(function(m) { return m.type === "warning"; });
+        var hasAlarms = p1motivs.some(function(m) { return m.tag === "risque"; }) || p2motivs.some(function(m) { return m.tag === "risque"; });
+
+        if (hasAlarms) {
+            recoHTML += "<div style='background:#ffebee; padding:15px; border-radius:10px; margin-bottom:15px; border-left:4px solid var(--red);'><strong>🚩 Signaux d'alarme détectés</strong><p style='margin-top:8px;'>Un ou plusieurs signaux d'alarme ont été identifiés. Avant d'aller plus loin, nous vous recommandons fortement de travailler sur ces points, idéalement avec l'accompagnement d'un(e) coach ou thérapeute de couple.</p></div>";
+        }
+
+        // Motivations à risque partagées par les deux partenaires
+        var p1warnNames = p1warnings.map(function(m) { return m.label; });
+        var p2warnNames = p2warnings.map(function(m) { return m.label; });
+        var commonWarnings = p1warnNames.filter(function(n) { return p2warnNames.indexOf(n) !== -1; });
+        if (commonWarnings.length > 0) {
+            recoHTML += "<div style='background:#fff3e0; padding:15px; border-radius:10px; margin-bottom:15px; border-left:4px solid var(--orange);'><strong>⚠️ Motivations à risque partagées (" + commonWarnings.length + ")</strong><p style='margin-top:8px;'>Vous partagez des motivations qui nécessitent une attention particulière : <strong>" + commonWarnings.join(", ") + "</strong>. Être aligné(e)s sur ces motivations ne signifie pas qu'elles sont saines. Nous recommandons d'explorer ces motivations avec un(e) professionnel(le) avant de prendre une décision.</p></div>";
+        }
+
+        // Déséquilibre de motivations à risque
+        if (p1warnings.length > 0 && p2warnings.length === 0) {
+            recoHTML += "<div style='background:#fff3e0; padding:15px; border-radius:10px; margin-bottom:15px; border-left:4px solid var(--orange);'><strong>⚠️ Déséquilibre des motivations à risque</strong><p style='margin-top:8px;'>Partenaire 1 a sélectionné " + p1warnings.length + " motivation(s) à explorer ou à risque, tandis que Partenaire 2 n'en a aucune. Cet écart mérite une discussion ouverte entre vous.</p></div>";
+        } else if (p2warnings.length > 0 && p1warnings.length === 0) {
+            recoHTML += "<div style='background:#fff3e0; padding:15px; border-radius:10px; margin-bottom:15px; border-left:4px solid var(--orange);'><strong>⚠️ Déséquilibre des motivations à risque</strong><p style='margin-top:8px;'>Partenaire 2 a sélectionné " + p2warnings.length + " motivation(s) à explorer ou à risque, tandis que Partenaire 1 n'en a aucune. Cet écart mérite une discussion ouverte entre vous.</p></div>";
+        }
+
+        if (Math.abs(p1cert - p2cert) > 3) {
+            recoHTML += "<div style='background:#fff3e0; padding:15px; border-radius:10px; margin-bottom:15px; border-left:4px solid var(--orange);'><strong>⚠️ Écart de certitude important</strong><p style='margin-top:8px;'>Il y a un écart significatif entre vos niveaux de certitude (" + p1cert + " vs " + p2cert + "). Prenez le temps d'explorer cet écart ensemble avant d'avancer.</p></div>";
+        }
+
+        if (matchPct >= 60 && (p1saineNames.length > 0 || p2saineNames.length > 0)) {
+            recoHTML += "<div style='background:#e8f5e9; padding:15px; border-radius:10px; margin-bottom:15px; border-left:4px solid var(--green);'><strong>✅ Bon alignement des motivations saines</strong><p style='margin-top:8px;'>Vos motivations saines sont bien alignées (" + commonSaines.length + " en commun), ce qui est un excellent point de départ. Continuez à communiquer ouvertement sur vos attentes.</p></div>";
+        } else if (matchPct < 30 && (p1saines.length > 0 || p2saines.length > 0)) {
+            recoHTML += "<div style='background:#ffebee; padding:15px; border-radius:10px; margin-bottom:15px; border-left:4px solid var(--red);'><strong>🔴 Faible alignement des motivations saines</strong><p style='margin-top:8px;'>Vos motivations saines divergent significativement. C'est essentiel d'explorer ces différences en profondeur avant toute décision. Un coaching de couple peut être très bénéfique.</p></div>";
+        }
+
+        if (goodCount >= 4 && totalScenarios >= 5) {
+            recoHTML += "<div style='background:#e8f5e9; padding:15px; border-radius:10px; margin-bottom:15px; border-left:4px solid var(--green);'><strong>💬 Excellentes compétences en communication</strong><p style='margin-top:8px;'>Vous avez bien intégré les principes de la CNV. C'est un atout majeur pour naviguer les défis d'un couple ouvert.</p></div>";
+        } else if (totalScenarios > 0) {
+            recoHTML += "<div style='background:#fff3e0; padding:15px; border-radius:10px; margin-bottom:15px; border-left:4px solid var(--orange);'><strong>💬 Communication à renforcer</strong><p style='margin-top:8px;'>Certains scénarios montrent des opportunités d'amélioration en communication. Nous recommandons de pratiquer la CNV au quotidien avant d'ouvrir votre couple.</p></div>";
+        }
+
+        if (recoHTML === "") {
+            recoHTML = "<p style='color:#aaa;'>Complétez les sections pour recevoir des recommandations personnalisées.</p>";
+        }
+
+        document.getElementById("recommendations").innerHTML = recoHTML;
+    }
+
+    function getSelectedMotivations(containerId) {
+        var container = document.getElementById(containerId);
+        var selected = container.querySelectorAll(".motiv-item.selected");
+        var motivs = [];
+        selected.forEach(function(el) {
+            var label = el.querySelector(".motiv-label").textContent;
+            var isWarning = el.classList.contains("warning");
+            var tagEl = el.querySelector(".motiv-tag");
+            var tagType = "";
+            if (tagEl) {
+                if (tagEl.classList.contains("tag-risque")) tagType = "risque";
+                else if (tagEl.classList.contains("tag-attention")) tagType = "attention";
+                else tagType = "saine";
+            }
+            motivs.push({ label: label, type: isWarning ? "warning" : "saine", tag: tagType });
+        });
+        return motivs;
+    }
+
+    // ===== EXPORT PDF =====
+    function exportPDF() {
+        var jsPDF = window.jspdf.jsPDF;
+        var doc = new jsPDF();
+        var y = 20;
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(18);
+        doc.setTextColor(212, 175, 55);
+        doc.text("Bilan - Exploration & Motivations", 105, y, { align: "center" });
+        y += 8;
+        doc.setFontSize(10);
+        doc.setTextColor(150);
+        doc.text("Lidy Williams Coaching | www.lidywilliams-coaching.com", 105, y, { align: "center" });
+        y += 15;
+
+        doc.setFontSize(14);
+        doc.setTextColor(226, 29, 27);
+        doc.text("Partenaire 1", 20, y);
+        y += 8;
+        doc.setFontSize(10);
+        doc.setTextColor(60);
+
+        var p1motivs = getSelectedMotivations("partner1");
+        p1motivs.forEach(function(m) {
+            var prefix = m.tag === "risque" ? "[ALARME] " : m.tag === "attention" ? "[ATTENTION] " : "[SAINE] ";
+            doc.text("• " + prefix + m.label, 25, y);
+            y += 6;
+        });
+
+        var p1text = document.getElementById("p1-motiv-text").value;
+        if (p1text) {
+            y += 4;
+            doc.setFont("helvetica", "italic");
+            var lines = doc.splitTextToSize("Motivation principale : " + p1text, 160);
+            doc.text(lines, 25, y);
+            y += lines.length * 5 + 4;
+            doc.setFont("helvetica", "normal");
+        }
+
+        doc.text("Certitude : " + document.getElementById("p1-certitude").value + " / 10", 25, y);
+        y += 15;
+
+        doc.setFontSize(14);
+        doc.setTextColor(21, 101, 192);
+        doc.text("Partenaire 2", 20, y);
+        y += 8;
+        doc.setFontSize(10);
+        doc.setTextColor(60);
+
+        var p2motivs = getSelectedMotivations("partner2");
+        p2motivs.forEach(function(m) {
+            var prefix = m.tag === "risque" ? "[ALARME] " : m.tag === "attention" ? "[ATTENTION] " : "[SAINE] ";
+            doc.text("• " + prefix + m.label, 25, y);
+            y += 6;
+        });
+
+        var p2text = document.getElementById("p2-motiv-text").value;
+        if (p2text) {
+            y += 4;
+            doc.setFont("helvetica", "italic");
+            var lines2 = doc.splitTextToSize("Motivation principale : " + p2text, 160);
+            doc.text(lines2, 25, y);
+            y += lines2.length * 5 + 4;
+            doc.setFont("helvetica", "normal");
+        }
+
+        doc.text("Certitude : " + document.getElementById("p2-certitude").value + " / 10", 25, y);
+        y += 15;
+
+        doc.setFontSize(14);
+        doc.setTextColor(46, 125, 50);
+        doc.text("Scenarios CNV", 20, y);
+        y += 8;
+        doc.setFontSize(10);
+        doc.setTextColor(60);
+
+        var goodC = 0;
+        var total = Object.keys(scenariosCompleted).length;
+        for (var k in scenariosCompleted) { if (scenariosCompleted[k] === "good") goodC++; }
+        doc.text("Scenarios completes : " + total + " / 6", 25, y);
+        y += 6;
+        doc.text("Bonnes reponses CNV : " + goodC + " / " + total, 25, y);
+        y += 15;
+
+        doc.setFontSize(8);
+        doc.setTextColor(150);
+        doc.text("© 2026 Lidy Williams Coaching — Cet outil ne remplace pas un suivi therapeutique professionnel.", 105, 285, { align: "center" });
+
+        doc.save("bilan-exploration-motivations.pdf");
+    }
+
+    // ===== SAVE / LOAD DATA =====
+    function saveData() {
+        var data = {
+            p1motivText: document.getElementById("p1-motiv-text").value,
+            p2motivText: document.getElementById("p2-motiv-text").value,
+            p1certitude: document.getElementById("p1-certitude").value,
+            p2certitude: document.getElementById("p2-certitude").value,
+            scenariosCompleted: scenariosCompleted,
+            p1selected: getMotivIndices("partner1"),
+            p2selected: getMotivIndices("partner2")
+        };
+        try { localStorage.setItem("outil-exploration-motivations", JSON.stringify(data)); } catch(e) {}
+    }
+
+    function loadData() {
+        try {
+            var raw = localStorage.getItem("outil-exploration-motivations");
+            if (!raw) return;
+            var data = JSON.parse(raw);
+
+            if (data.p1motivText) document.getElementById("p1-motiv-text").value = data.p1motivText;
+            if (data.p2motivText) document.getElementById("p2-motiv-text").value = data.p2motivText;
+            if (data.p1certitude) {
+                document.getElementById("p1-certitude").value = data.p1certitude;
+                updateSlider("p1-certitude", "p1-cert-val");
+            }
+            if (data.p2certitude) {
+                document.getElementById("p2-certitude").value = data.p2certitude;
+                updateSlider("p2-certitude", "p2-cert-val");
+            }
+            if (data.p1selected) restoreMotivSelections("partner1", data.p1selected);
+            if (data.p2selected) restoreMotivSelections("partner2", data.p2selected);
+            if (data.scenariosCompleted) scenariosCompleted = data.scenariosCompleted;
+        } catch(e) {}
+    }
+
+    function getMotivIndices(containerId) {
+        var items = document.getElementById(containerId).querySelectorAll(".motiv-item");
+        var indices = [];
+        items.forEach(function(item, i) { if (item.classList.contains("selected")) indices.push(i); });
+        return indices;
+    }
+
+    function restoreMotivSelections(containerId, indices) {
+        var items = document.getElementById(containerId).querySelectorAll(".motiv-item");
+        indices.forEach(function(i) {
+            if (items[i]) {
+                items[i].classList.add("selected");
+                items[i].querySelector(".motiv-check").innerHTML = "✓";
+            }
+        });
+    }
+
+    // ===== DISCLAIMERS =====
+    function toggleDisclaimer(id) {
+        var body = document.getElementById(id);
+        var arrow = document.getElementById("arrow-" + id);
+        body.classList.toggle("open");
+        arrow.classList.toggle("open");
+    }
+
+    // ===== RESET =====
+    function resetAll() {
+        if (confirm("Êtes-vous sûr(e) de vouloir effacer toutes vos réponses ? Cette action est irréversible.")) {
+            try { localStorage.removeItem("outil-exploration-motivations"); } catch(e) {}
+            location.reload();
+        }
+    }
+
+    // ===== INIT =====
+    loadData();
+</script>
+</body>
+</html>
